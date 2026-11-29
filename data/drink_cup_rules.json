@@ -1,6 +1,6 @@
 {
- "說明": "飲料杯拆解提醒（手搖飲塑膠杯、手搖飲紙杯、咖啡紙杯都適用；沒有的部分略過）。依臺北市環保局「回收一點通」與新北市環保局公告整理，查證日期 2026-11-26。其他縣市尚未逐一查證，回收日期與細項請依當地清潔隊規定。status：已查證＝有官方來源；團隊建議＝官方未明文、為保守建議。",
- "查證日期": "2026-11-26",
+ "說明": "飲料杯拆解提醒（手搖飲塑膠杯、手搖飲紙杯、咖啡紙杯都適用；沒有的部分略過）。依臺北市環保局「回收一點通」與新北市環保局公告整理，查證日期 2026-11-26。2026-11-29 補查臺中市、臺南市環保局。其他縣市尚未逐一查證，回收日期與細項請依當地清潔隊規定。status：已查證＝有官方來源；團隊建議＝官方未明文、為保守建議。",
+ "查證日期": "2026-11-29",
  "steps": [
   {
    "順序": 1,
@@ -10,9 +10,10 @@
    "前處理": "杯子簡單沖一下再回收，避免汙染其他回收物",
    "status": "團隊建議",
    "來源": [
-    "https://dep-recycle.gov.taipei/page/recycle/index.aspx?keyword=%E7%B4%99%E6%9D%AF"
+    "https://dep-recycle.gov.taipei/page/recycle/index.aspx?keyword=%E7%B4%99%E6%9D%AF",
+    "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=15"
    ],
-   "備註": "官方未針對手搖飲配料明文；臺北市對紙餐具要求先倒掉剩餘食物並擦拭或沖洗"
+   "備註": "官方未針對手搖飲配料明文；臺北市對紙餐具要求先倒掉剩餘食物並擦拭或沖洗；臺南市環保局：飲料杯回收前先去除內容物，以清水略為清洗瀝乾"
   },
   {
    "順序": 2,
@@ -20,11 +21,12 @@
    "icon": "🎞️",
    "丟哪裡": "一般垃圾",
    "前處理": "撕下後裝專用垃圾袋",
-   "status": "新北市已查證；其他縣市為保守建議",
+   "status": "新北市已查證；臺南市要求回收前先去除封膜；其他縣市為保守建議",
    "來源": [
-    "https://recycle.ntpc.gov.tw/Article/Content/336ab8a9cbe448ee9306d2895b59702d"
+    "https://recycle.ntpc.gov.tw/Article/Content/336ab8a9cbe448ee9306d2895b59702d",
+    "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=15"
    ],
-   "備註": "新北市環保局：飲料外帶杯封膜因複合材質無法回收；臺北市回收一點通查無此項"
+   "備註": "新北市環保局：飲料外帶杯封膜因複合材質無法回收；臺北市回收一點通查無此項；臺南市環保局：飲料杯回收前先去除吸管、封膜"
   },
   {
    "順序": 3,
@@ -32,11 +34,14 @@
    "icon": "🥢",
    "丟哪裡": "一般垃圾",
    "前處理": "裝專用垃圾袋交給垃圾車",
-   "status": "臺北市、新北市已查證",
+   "status": "臺北市、新北市、臺中市已查證；臺南市要求回收前先去除",
    "來源": [
     "https://dep-recycle.gov.taipei/page/recycle/index.aspx?keyword=%E5%90%B8%E7%AE%A1",
-    "https://recycle.ntpc.gov.tw/Article/Content/336ab8a9cbe448ee9306d2895b59702d"
-   ]
+    "https://recycle.ntpc.gov.tw/Article/Content/336ab8a9cbe448ee9306d2895b59702d",
+    "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp",
+    "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=15"
+   ],
+   "備註": "臺中市環保局將吸管列為不可回收"
   },
   {
    "順序": 4,
@@ -57,10 +62,13 @@
    "丟哪裡": "資源回收：塑膠類",
    "前處理": "倒空、沖乾淨",
    "臺北市": "廢塑膠（立體類），每週二、四、六交清潔隊回收車",
-   "status": "臺北市已查證",
+   "status": "臺北市、臺中市、臺南市已查證",
    "來源": [
-    "https://dep-recycle.gov.taipei/page/recycle/index.aspx?keyword=%E9%A3%B2%E6%96%99%E6%9D%AF"
-   ]
+    "https://dep-recycle.gov.taipei/page/recycle/index.aspx?keyword=%E9%A3%B2%E6%96%99%E6%9D%AF",
+    "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp",
+    "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=15"
+   ],
+   "備註": "臺中市：PP 泡沫紅茶杯屬塑膠容器；臺南市：塑膠、紙、生物可分解材質飲料杯均可回收"
   },
   {
    "順序": 6,
@@ -69,10 +77,13 @@
    "丟哪裡": "資源回收：紙容器",
    "前處理": "倒空、擦拭或沖洗；不要跟廢紙放一起",
    "臺北市": "紙容器（立體類），每週二、四、六交清潔隊回收車",
-   "status": "臺北市已查證",
+   "status": "臺北市、臺中市、臺南市已查證",
    "來源": [
-    "https://dep-recycle.gov.taipei/page/recycle/index.aspx?keyword=%E7%B4%99%E6%9D%AF"
-   ]
+    "https://dep-recycle.gov.taipei/page/recycle/index.aspx?keyword=%E7%B4%99%E6%9D%AF",
+    "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp",
+    "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=14"
+   ],
+   "備註": "臺中市、臺南市都把紙杯列為紙容器類"
   },
   {
    "順序": 7,

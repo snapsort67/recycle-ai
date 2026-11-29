@@ -258,7 +258,7 @@ function showCup() {
         <div class="cup-src">${st.status}・${src}</div></div></li>`;
   }).join("");
   $("cup").innerHTML = `<h3>🥤 飲料杯拆解步驟</h3><p class="cup-note" style="margin:0 0 8px">手搖飲杯、咖啡杯都適用，杯子沒有的部分就跳過。</p><ol class="cup-list">${steps}</ol>
-    <p class="cup-note">${county === "臺北市" ? "" : "其他縣市大原則相同，回收日期與細項請依當地清潔隊規定。"}封膜目前只查到新北市的官方說明，其他縣市先保守丟一般垃圾。</p>`;
+    <p class="cup-note">${county === "臺北市" ? "" : "其他縣市大原則相同，回收日期與細項請依當地清潔隊規定。"}封膜：新北市說明不可回收、臺南市要求回收前先撕除，其他縣市先保守丟一般垃圾。</p>`;
   $("cup").hidden = false;
   speak("這是飲料杯，請拆開分類。先把飲料倒掉。封膜和吸管丟一般垃圾。塑膠杯蓋和塑膠杯身回收到塑膠類。紙杯和咖啡紙杯回收到紙容器。紙杯套回收到紙類。");
 }
