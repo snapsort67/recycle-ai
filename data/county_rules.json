@@ -1,5 +1,5 @@
 {
- "說明": "全國通則依廢棄物清理法公告應回收物（收集時間由各縣市執行機關公告，見 law）；status=縣市已查證 表示該筆有該縣市環保局來源，status=全國通則（待查證）表示尚未查到該縣市特別規定。查證日期 2026-11-26。 2026-11-26 改為 7 個回收類別（寶特瓶、塑膠類、紙類、紙容器、鐵鋁罐、玻璃容器、電池）：原「塑膠餐盒」併入塑膠類、原「玻璃」改名玻璃容器、新增紙類（尚未查證來源）。",
+ "說明": "全國通則依廢棄物清理法公告應回收物（收集時間由各縣市執行機關公告，見 law）；status=縣市已查證 表示該筆有該縣市環保局來源，status=全國通則（待查證）表示尚未查到該縣市特別規定。查證日期 2026-11-26。 2026-11-26 改為 7 個回收類別（寶特瓶、塑膠類、紙類、紙容器、鐵鋁罐、玻璃容器、電池）：原「塑膠餐盒」併入塑膠類、原「玻璃」改名玻璃容器、新增紙類（尚未查證來源）。 2026-11-29 補查證臺中市（環保局資源回收網）、臺南市（環保局回收物查詢）全部 7 類，桃園市紙容器（市府轉知環境管理處海報）；桃園市其他項目官網無法開啟，仍為待查證。",
  "sources": {
   "tp95": "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=95",
   "tp14": "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=14",
@@ -7,7 +7,11 @@
   "ntpc42": "https://recycle.ntpc.gov.tw/Article/Index/category42",
   "kh": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/325/relfile/69422/355967/298ed06a-19d8-4218-abd0-1ab4f6aef8f7.pdf",
   "law": "https://www.laws.taipei.gov.tw/lawatt/Law/A040300061024800-20200609-5000-001.pdf",
-  "ey": "https://www.ey.gov.tw/state/4AC21DC94B8E19A8/7bcb93b5-4d17-4888-a359-d77233b0346f"
+  "ey": "https://www.ey.gov.tw/state/4AC21DC94B8E19A8/7bcb93b5-4d17-4888-a359-d77233b0346f",
+  "tc": "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp",
+  "tc_day": "https://recycle.epb.taichung.gov.tw/other/other10.asp",
+  "tn": "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=15",
+  "ty_paper": "https://www.daxi-land.tycg.gov.tw/News_Content.aspx?n=14102&s=1410006"
  },
  "rules": {
   "基隆市": {
@@ -220,13 +224,11 @@
     "來源": []
    },
    "紙容器": {
-    "丟哪裡": "資源回收：紙容器類（與廢紙分開）",
-    "前處理": "倒空內容物，沖洗或用紙巾擦拭油污；鋁箔包取出吸管後壓扁",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：紙容器（以容器類或單獨一類回收，勿混入一般紙類）",
+    "前處理": "「清、分、疊」：去除殘渣，用紙巾擦拭或簡單清洗，分類疊放後交清潔隊、回收點或回收商",
+    "status": "縣市已查證",
     "來源": [
-     "https://recycle.ntpc.gov.tw/Article/Index/category15",
-     "https://recycle.ntpc.gov.tw/Article/Index/category42",
-     "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/325/relfile/69422/355967/298ed06a-19d8-4218-abd0-1ab4f6aef8f7.pdf"
+     "https://www.daxi-land.tycg.gov.tw/News_Content.aspx?n=14102&s=1410006"
     ]
    },
    "鐵鋁罐": {
@@ -444,63 +446,63 @@
   },
   "臺中市": {
    "寶特瓶": {
-    "丟哪裡": "資源回收：塑膠容器類",
-    "前處理": "先倒空容器內殘餘物再交付回收",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：綜合類（塑膠容器）",
+    "前處理": "先清除內容物再交付回收車；原臺中市8區（東、南、中、西、北、北屯、南屯、西屯）分日回收：容器類週四收（北區、西屯區週二、四），週六全收",
+    "status": "縣市已查證",
     "來源": [
-     "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=95",
-     "https://recycle.ntpc.gov.tw/Article/Index/category15"
+     "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp",
+     "https://recycle.epb.taichung.gov.tw/other/other10.asp"
     ]
    },
    "塑膠類": {
-    "丟哪裡": "資源回收：塑膠類",
-    "前處理": "倒除內容物與殘渣，沖洗或擦乾淨後交付回收（前處理為團隊建議，來源未載明）",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：綜合類（塑膠類，含塑膠盒、塑膠免洗餐具）",
+    "前處理": "交付資源回收車（官方未載明清洗方式）；吸管、塑膠膜、膠帶屬不可回收，丟一般垃圾",
+    "status": "縣市已查證",
     "來源": [
-     "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=14",
-     "https://recycle.ntpc.gov.tw/Article/Index/category15"
+     "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
     ]
    },
    "紙類": {
-    "丟哪裡": "資源回收：廢紙類",
-    "前處理": "保持乾燥、不沾油污；紙箱拆平綑綁；用過的衛生紙、沾油的紙不能回收",
-    "status": "全國通則（待查證）",
-    "來源": []
+    "丟哪裡": "資源回收：紙類（單獨一袋，與紙容器分開）",
+    "前處理": "先除去塑膠封面、膠帶、線圈、釘書針，攤平打包；感熱紙（電子發票）、衛生紙、髒污的紙不可回收；原臺中市8區（東、南、中、西、北、北屯、南屯、西屯）分日回收：紙類週一收，週六全收",
+    "status": "縣市已查證",
+    "來源": [
+     "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp",
+     "https://recycle.epb.taichung.gov.tw/other/other10.asp"
+    ]
    },
    "紙容器": {
-    "丟哪裡": "資源回收：紙容器類（與廢紙分開）",
-    "前處理": "倒空內容物，沖洗或用紙巾擦拭油污；鋁箔包取出吸管後壓扁",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：紙容器（含鋁箔包、紙餐具，單獨一袋）",
+    "前處理": "紙盒包、鋁箔包先去除吸管後壓扁；紙餐具剩菜倒廚餘，稍微擦拭或沖洗；原臺中市8區（東、南、中、西、北、北屯、南屯、西屯）分日回收：紙容器週四收（北區、西屯區週二、四），週六全收",
+    "status": "縣市已查證",
     "來源": [
-     "https://recycle.ntpc.gov.tw/Article/Index/category15",
-     "https://recycle.ntpc.gov.tw/Article/Index/category42",
-     "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/325/relfile/69422/355967/298ed06a-19d8-4218-abd0-1ab4f6aef8f7.pdf"
+     "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp",
+     "https://recycle.epb.taichung.gov.tw/other/other10.asp"
     ]
    },
    "鐵鋁罐": {
-    "丟哪裡": "資源回收：金屬容器類",
-    "前處理": "倒空內容物；噴霧等高壓罐需先到空曠處排空，單獨交付",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：綜合類（鐵容器、鋁容器）",
+    "前處理": "倒空殘餘物，用水略為沖洗，壓扁後回收；氣體鋼瓶交原販賣業者或先卸除壓力",
+    "status": "縣市已查證",
     "來源": [
-     "https://recycle.ntpc.gov.tw/Article/Index/category15"
+     "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
     ]
    },
    "玻璃容器": {
-    "丟哪裡": "資源回收：玻璃容器類（單獨分開回收）",
-    "前處理": "倒空內容物；容易割傷回收人員，請與其他回收物分開交付",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：玻璃瓶（單獨一袋）",
+    "前處理": "去除瓶蓋、吸管，倒空並用水略為沖洗；破損請用堅固容器盛裝標示，交給隨車人員；陶瓷碗盤、陶瓷酒瓶屬陶瓷類，另交回收車；原臺中市8區（東、南、中、西、北、北屯、南屯、西屯）分日回收：玻璃週一收，週六全收",
+    "status": "縣市已查證",
     "來源": [
-     "https://recycle.ntpc.gov.tw/Article/Index/category15"
+     "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp",
+     "https://recycle.epb.taichung.gov.tw/other/other10.asp"
     ]
    },
    "電池": {
-    "丟哪裡": "廢乾電池（不可丟一般垃圾）",
-    "前處理": "與其他回收物分開，單獨交給資源回收車，或送量販店、超市、超商、藥妝店回收點；有起火風險",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "廢乾電池（單獨一包，不可丟一般垃圾）",
+    "前處理": "從物品取出集中，單獨一包交資源回收車隨車人員，或送超商、超市、量販店等回收",
+    "status": "縣市已查證",
     "來源": [
-     "https://recycle.ntpc.gov.tw/Article/Index/category15",
-     "https://recycle.ntpc.gov.tw/Article/Index/category42",
-     "https://www.ey.gov.tw/state/4AC21DC94B8E19A8/7bcb93b5-4d17-4888-a359-d77233b0346f"
+     "https://recycle.epb.taichung.gov.tw/recying/recying_11.asp"
     ]
    }
   },
@@ -816,63 +818,62 @@
   },
   "臺南市": {
    "寶特瓶": {
-    "丟哪裡": "資源回收：塑膠容器類",
-    "前處理": "先倒空容器內殘餘物再交付回收",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：塑膠容器",
+    "前處理": "清空內容物，以水略加清洗瀝乾後，交付清潔隊資源回收車",
+    "status": "縣市已查證",
     "來源": [
-     "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=95",
-     "https://recycle.ntpc.gov.tw/Article/Index/category15"
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=15"
     ]
    },
    "塑膠類": {
-    "丟哪裡": "資源回收：塑膠類",
-    "前處理": "倒除內容物與殘渣，沖洗或擦乾淨後交付回收（前處理為團隊建議，來源未載明）",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：塑膠類（塑膠盒、塑膠免洗餐具）",
+    "前處理": "清空內容物，以水略加清洗瀝乾後，交付清潔隊資源回收車",
+    "status": "縣市已查證",
     "來源": [
-     "https://dep-recycle.gov.taipei/page/recycle/index.aspx?page=14",
-     "https://recycle.ntpc.gov.tw/Article/Index/category15"
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=15",
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=17"
     ]
    },
    "紙類": {
-    "丟哪裡": "資源回收：廢紙類",
-    "前處理": "保持乾燥、不沾油污；紙箱拆平綑綁；用過的衛生紙、沾油的紙不能回收",
-    "status": "全國通則（待查證）",
-    "來源": []
+    "丟哪裡": "資源回收：廢紙類（與紙容器分開）",
+    "前處理": "先去除膠帶、釘書針，鋪平壓扁並捆綁後交回收車；熱感應紙、衛生紙不可回收",
+    "status": "縣市已查證",
+    "來源": [
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=10",
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=15"
+    ]
    },
    "紙容器": {
-    "丟哪裡": "資源回收：紙容器類（與廢紙分開）",
-    "前處理": "倒空內容物，沖洗或用紙巾擦拭油污；鋁箔包取出吸管後壓扁",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：紙容器（不屬紙類，須與廢紙分開）",
+    "前處理": "去除內容物並取出吸管，略加沖洗，壓扁堆疊後交回收車",
+    "status": "縣市已查證",
     "來源": [
-     "https://recycle.ntpc.gov.tw/Article/Index/category15",
-     "https://recycle.ntpc.gov.tw/Article/Index/category42",
-     "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/325/relfile/69422/355967/298ed06a-19d8-4218-abd0-1ab4f6aef8f7.pdf"
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=15",
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=17"
     ]
    },
    "鐵鋁罐": {
-    "丟哪裡": "資源回收：金屬容器類",
-    "前處理": "倒空內容物；噴霧等高壓罐需先到空曠處排空，單獨交付",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：鋁鐵罐",
+    "前處理": "清除內容物，以水略為沖洗，壓扁減少體積後交回收車",
+    "status": "縣市已查證",
     "來源": [
-     "https://recycle.ntpc.gov.tw/Article/Index/category15"
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=18"
     ]
    },
    "玻璃容器": {
-    "丟哪裡": "資源回收：玻璃容器類（單獨分開回收）",
-    "前處理": "倒空內容物；容易割傷回收人員，請與其他回收物分開交付",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "資源回收：玻璃容器（可分白、綠、褐三色）",
+    "前處理": "去除內容物、瓶蓋、吸管，略加清洗瀝乾；破損請用堅固容器盛裝標示，特別交給隨車人員",
+    "status": "縣市已查證",
     "來源": [
-     "https://recycle.ntpc.gov.tw/Article/Index/category15"
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=16"
     ]
    },
    "電池": {
-    "丟哪裡": "廢乾電池（不可丟一般垃圾）",
-    "前處理": "與其他回收物分開，單獨交給資源回收車，或送量販店、超市、超商、藥妝店回收點；有起火風險",
-    "status": "全國通則（待查證）",
+    "丟哪裡": "廢乾電池（不可丟垃圾桶）",
+    "前處理": "存放在塑膠容器，累積後送量販店、超市、超商等電池回收筒，或交資源回收車",
+    "status": "縣市已查證",
     "來源": [
-     "https://recycle.ntpc.gov.tw/Article/Index/category15",
-     "https://recycle.ntpc.gov.tw/Article/Index/category42",
-     "https://www.ey.gov.tw/state/4AC21DC94B8E19A8/7bcb93b5-4d17-4888-a359-d77233b0346f"
+     "https://recycle.tnepb.gov.tw/resource-recycling-list.aspx?page=11"
     ]
    }
   },
