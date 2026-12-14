@@ -243,15 +243,33 @@ async function rtGrabFrames() {
 async function rtRemember(frames, key) {
   if (!CONFIG.MEMORY.enabled || !frames || rtIndexOf(key) < 0) return 0;
   await rtLoadBase();
-  for (const c of frames) RT.memory.push({ id: newId(), label: classOf(key).key, time: new Date().toISOString(), vec: await rtEmbedArray(c) });
+  const vecs = [];
+  for (const c of frames) { const vec = await rtEmbedArray(c); vecs.push(vec); RT.memory.push({ id: newId(), label: classOf(key).key, time: new Date().toISOString(), vec }); }
   rtSaveMemory();
+  // 糾正即時共享（live-share.js）：分享給其他裝置，幾秒內也學會；沒設定 Firebase 就跳過
+  if (typeof liveSend === "function") { liveSend(key, vecs); liveMemoryChanged(); }
   return frames.length;
 }
 
 const rtDot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+
+// 記憶＋審核確認照片＋其他裝置的即時共享，合在一起比對。
+// 「新的糾正取代舊的」：同一個東西（很像）先後被教成不同類別時，只留最新的那次
+// （例如彩排時教錯、後來改正）。審核確認的照片時間當作最舊。記憶有變才重新整理。
+const rtTime = (m) => (typeof m.time === "number" ? m.time : m.time ? +new Date(m.time) : 0);
+function rtAllMemory() {
+  const lf = typeof liveFrames === "function" ? liveFrames() : [];
+  const key = [RT.memory.length, RT.memory[RT.memory.length - 1]?.id, RT.shared.length, lf.length, lf[lf.length - 1]?.id].join("|");
+  if (RT._allKey === key && RT._lf === lf && RT._mem === RT.memory && RT._sh === RT.shared) return RT._all;
+  const all = RT.memory.concat(RT.shared, lf), sim = CONFIG.MEMORY.minSimilarity;
+  const t = all.map(rtTime);
+  RT._all = all.filter((m, i) => !all.some((o, j) => t[j] > t[i] && o.label !== m.label && rtDot(m.vec, o.vec) >= sim));
+  Object.assign(RT, { _allKey: key, _lf: lf, _mem: RT.memory, _sh: RT.shared });
+  return RT._all;
+}
 // 跟記憶比對：回傳 { probs, conf, label, sim, n } 或 null（沒有夠像的）
 function rtRecall(vec) {
-  const M = CONFIG.MEMORY, all = RT.memory.concat(RT.shared);
+  const M = CONFIG.MEMORY, all = rtAllMemory();
   if (!all.length) return null;
   const near = all.map((m) => ({ m, sim: rtDot(vec, m.vec) })).sort((a, b) => b.sim - a.sim).slice(0, M.k)
     .filter((x) => x.sim >= M.minSimilarity);
@@ -259,7 +277,8 @@ function rtRecall(vec) {
   const probs = labels.map(() => 0);
   near.forEach((x) => { probs[rtIndexOf(x.m.label)] += 1 / near.length; });
   const k = rtArgmax(probs);
-  return { probs, conf: probs[k], label: labels[k], sim: near[0].sim, n: near.length };
+  // live：最像的那張是別台裝置剛教的（📡 糾正即時共享）
+  return { probs, conf: probs[k], label: labels[k], sim: near[0].sim, n: near.length, live: !!near[0].m.live };
 }
 
 // 讀雲端審核確認過的照片 → 算特徵（算過的存起來，下次不用再算）
@@ -282,7 +301,7 @@ async function rtLoadShared() {
 }
 
 // 辨識一張畫面要不要用到特徵（有記憶或有重訓模型才需要）
-function rtNeedEmbed() { return rtOn() && RT.base && (RT.memory.length + RT.shared.length > 0 || RT.head); }
+function rtNeedEmbed() { return rtOn() && RT.base && (RT.memory.length + RT.shared.length > 0 || RT.head || (typeof LIVE !== "undefined" && LIVE.frames.length > 0)); }
 function rtOn() { return (localStorage.getItem("rtUse") || "auto") === "auto"; }
 
 // 網站啟動時：讀 MobileNet、記憶、雲端確認照片，再看要不要重訓
@@ -290,6 +309,7 @@ async function rtStart() {
   try {
     rtLoadMemory();
     await rtLoadBase();
+    if (typeof liveStart === "function") liveStart();   // 糾正即時共享：MobileNet 準備好就開始接收
     rtEmbed(rtBig).dispose();   // 先暖機一次，之後糾正時才能很快學會
     if (CONFIG.RETRAIN.enabled) await rtTrain();
     else { await rtLoadShared(); rtSetMsg("整體重訓已關閉（config.js）"); }
