@@ -63,6 +63,7 @@ function stSetMode(mode) {
     stLoadRef();
   } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   stPrompt();
+  stWait();
 }
 
 // 空拍攝區的小圖存在這台裝置，重新整理後不用再按（換位置、換燈光時再按一次就好）
@@ -91,8 +92,15 @@ function stPrompt() {
   if (ST.state !== "shown") el.hidden = false;
 }
 
+// 右邊的說明：回收站模式、而且還沒有結果時才顯示
+function stWait() {
+  const w = $("st-wait"); if (!w) return;
+  w.hidden = !(ST.mode === "station" && $("result").hidden && $("lowconf").hidden && $("nothing").hidden);
+}
+
 // 每次即時辨識後呼叫（app.js 的 loop）
 function stTick() {
+  stWait();
   if (ST.mode !== "station" || !ST.ref) return;
   const g = stTiny(); if (!g) return;
   const now = performance.now();
@@ -217,6 +225,8 @@ $("cam-select").onchange = () => {
   if (stream) startCamera();
 };
 navigator.mediaDevices?.addEventListener?.("devicechange", stListCameras);
+$("st-wait-icons").innerHTML = CONFIG.CLASSES.filter((c) => !c.background)
+  .map((c) => `<span class="st-wait-icon">${iconOf(c.key, "40px")}<small>${c.name}</small></span>`).join("");
 stSetMode(ST.mode);
 cyPending(); cyRender();
 setInterval(cyRender, 1500);
