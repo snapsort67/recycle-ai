@@ -9,13 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261214">
+  <link rel="stylesheet" href="style.css?v=20261215b">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♻️</text></svg>">
 </head>
 <body>
   <header>
     <h1>📸 一拍就知道</h1>
     <p class="sub">AI 即時辨識回收物，告訴你丟哪一類</p>
+    <div class="modes" role="group" aria-label="使用模式">
+      <button class="mode-btn active" data-mode="phone">📱 隨手拍模式</button>
+      <button class="mode-btn" data-mode="station">♻️ 回收站模式</button>
+    </div>
     <div class="toolbar">
       <label>縣市
         <select id="county"></select>
@@ -35,12 +39,23 @@
         <video id="video" playsinline muted></video>
         <div id="status" class="cam-status">模型載入中…</div>
         <div class="live"><span id="live-label">－</span><span id="live-conf"></span></div>
+        <div id="st-prompt" class="st-prompt" hidden></div>
       </div>
 
       <div class="actions">
         <button id="btn-start" class="primary">開啟鏡頭</button>
         <button id="btn-snap" class="primary big" disabled>📸 拍一下</button>
         <button id="btn-flip" class="ghost" hidden>🔄 換鏡頭</button>
+      </div>
+      <p id="cam-row" class="cam-row" hidden><label>📷 使用鏡頭 <select id="cam-select"></select></label></p>
+
+      <!-- 回收站模式的工具（station.js） -->
+      <div id="st-tools" class="st-tools" hidden>
+        <div class="actions">
+          <button id="st-empty" class="ghost">📷 記住空的拍攝區</button>
+          <button id="st-full" class="ghost">⛶ 全螢幕（接大螢幕）</button>
+        </div>
+        <p id="st-hint" class="muted">鏡頭固定往下拍，先清空拍攝區按「記住空的拍攝區」。之後東西放進來、停穩約 1 秒就會自動辨識；拿走就換下一個。</p>
       </div>
 
       <div id="result" class="result" hidden>
@@ -75,12 +90,15 @@
       <div id="nothing" class="lowconf" hidden>👋 鏡頭前好像沒有東西<br>請把物品放到鏡頭前，再按「拍一下」。</div>
 
       <div id="lowconf" class="lowconf" hidden>
-        🤔 看不太清楚（信心度 <span id="lc-conf"></span>，這類需要 <span id="lc-need"></span>）<br>請換個角度、靠近一點、背景單純一點，再拍一次。
+        <span id="lc-head">🤔 看不太清楚（信心度 <span id="lc-conf"></span>，這類需要 <span id="lc-need"></span>）</span><br>請換個角度、靠近一點、背景單純一點，再拍一次。
         <div class="privacy" id="lc-note">📷 這張畫面會存成小照片給團隊審核，用來讓 AI 變更準。</div>
         <button id="btn-teach" class="ghost teach">🧠 告訴 AI 這是什麼（馬上學會）</button>
         <div id="lc-options" class="fb-options" hidden></div>
         <div id="lc-thanks" class="thanks" hidden></div>
       </div>
+
+      <!-- AI 學習循環進度列（station.js）：兩種模式都會顯示 -->
+      <div id="cycle" class="cycle"></div>
     </section>
 
     <!-- ===== 儀表板頁 ===== -->
@@ -211,7 +229,7 @@
   <!-- 網站自己的程式加上「每分鐘換一次」的版本號，更新後瀏覽器不會一直用舊的（GitHub Pages 會快取 10 分鐘） -->
   <script>
     (function () {
-      var v = Math.floor(Date.now() / 60000), files = ["config.js", "icons.js", "app.js", "retrain.js", "live-share.js"];
+      var v = Math.floor(Date.now() / 60000), files = ["config.js", "icons.js", "app.js", "retrain.js", "live-share.js", "station.js"];
       (function next(i) {
         if (i >= files.length) return;
         var s = document.createElement("script");
