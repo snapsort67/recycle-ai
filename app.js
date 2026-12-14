@@ -109,7 +109,7 @@ function predictFrame(source) {
     } else results.push(runModel(c));
   }
   // 自學記憶有把握（≥ 75%）→ 直接用記憶的答案；否則用模型
-  if (memory && memory.conf >= CONFIG.MEMORY.minConf) return { probs: memory.probs, source: "memory" };
+  if (memory && memory.conf >= CONFIG.MEMORY.minConf) return { probs: memory.probs, source: memory.live ? "live" : "memory" };
   return { probs: results[0].map((_, k) => results.reduce((s, p) => s + p[k], 0) / results.length), source: rtActive() ? "retrained" : "model" };
 }
 
@@ -148,7 +148,7 @@ function loop(t = 0) {
     if (recent.length > 3) { recent.shift(); recentSrc.shift(); }
     const top = topOf(p);
     const info = classOf(top.label);
-    $("live-label").innerHTML = `${source === "memory" ? "🧠" : ""}${iconOf(info.key)} ${info.name}`;
+    $("live-label").innerHTML = `${source === "memory" ? "🧠" : source === "live" ? "📡" : ""}${iconOf(info.key)} ${info.name}`;
     $("live-conf").textContent = Math.round(top.conf * 100) + "%";
   }
   requestAnimationFrame(loop);
@@ -223,7 +223,7 @@ function showResult(res) {
   $("r-conf").textContent = `AI 信心度 ${pctv}%`;
   $("r-bar").style.width = pctv + "%";
   $("r-photo").src = res.thumb;
-  const from = { memory: "🧠 自學記憶：跟之前被糾正過的照片很像", retrained: "🔁 重訓模型（加入審核過的回報照片）", model: "" }[res.source || "model"];
+  const from = { memory: "🧠 自學記憶：跟之前被糾正過的照片很像", live: "📡 即時共享：跟別台裝置剛糾正過的畫面很像", retrained: "🔁 重訓模型（加入審核過的回報照片）", model: "" }[res.source || "model"];
   $("r-from").textContent = from; $("r-from").hidden = !from;
   $("r-where").textContent = r["丟哪裡"] || "（查無規則）";
   $("r-prep").textContent = r["前處理"] || "－";
@@ -380,7 +380,11 @@ function saveReport(correctKey, item = "") {
     rtRemember(frames, correctKey).then((n) => {
       if (!n) return;
       recent = []; recentSrc = [];
-      T.textContent = `🧠 學會了！（${n} 張畫面，${Math.round(performance.now() - t0)} 毫秒）同一個東西再拍一次試試看。團隊審核後，所有人的網站也會學到。`;
+      const live = typeof LIVE !== "undefined" && LIVE.on, ok = live && LIVE.connected;
+      T.textContent = `🧠 學會了！（${n} 張畫面，${Math.round(performance.now() - t0)} 毫秒）同一個東西再拍一次試試看。` +
+        (ok ? "也已即時分享給其他裝置（📡），幾秒內它們也會認得。團隊審核後會永久學會。"
+          : live ? "（即時共享目前連不上，先只有這台裝置學會。）團隊審核後，所有人的網站也會學到。"
+          : "團隊審核後，所有人的網站也會學到。");
     }).catch((e) => console.warn("自學失敗", e));
   }
   computeThresholds();
@@ -555,6 +559,7 @@ async function renderDashboard() {
   // 7. 審核區：確認標籤後才會進重訓資料
   renderReview(data.samples, data.cloud);
   renderRetrain();
+  renderLive();
 }
 
 // 審核區

@@ -150,6 +150,18 @@
         <p id="rt-feat-msg" class="muted"></p>
       </div>
 
+      <h2>📡 糾正即時共享（Firebase）</h2>
+      <div id="live-box" class="rt-box">
+        <p class="muted">一台裝置按「❌ 不對」糾正後，只把畫面的<b>特徵數字</b>（不是照片）送到 Firebase，其他打開網站的裝置幾秒內也會認得同一個東西。<br>
+          共享的糾正只是暫時的（預設 24 小時）；要永久學會，仍要團隊在下面審核區確認。Firebase 沒設定或連不上時，網站照常運作。</p>
+        <p id="live-status" class="rt-status"></p>
+        <p id="live-detail"></p>
+        <div class="actions">
+          <label class="ghost"><input id="live-recv" type="checkbox" checked> 這台裝置接收其他裝置的糾正</label>
+          <button id="live-ignore" class="ghost danger">🧹 忽略目前收到的共享糾正（被亂教時用）</button>
+        </div>
+      </div>
+
       <h2>審核區（按「確認」後，網站會自動學會）</h2>
       <p class="muted">這裡有兩種照片：使用者按「不對」回報的，以及 AI 沒把握時自動存下來的。由團隊或老師確認正確類別，避免錯的標籤混進訓練資料。</p>
       <p id="rv-count" class="muted"></p>
@@ -183,7 +195,7 @@
   <!-- 網站自己的程式加上「每分鐘換一次」的版本號，更新後瀏覽器不會一直用舊的（GitHub Pages 會快取 10 分鐘） -->
   <script>
     (function () {
-      var v = Math.floor(Date.now() / 60000), files = ["config.js", "icons.js", "app.js", "retrain.js"];
+      var v = Math.floor(Date.now() / 60000), files = ["config.js", "icons.js", "app.js", "retrain.js", "live-share.js"];
       (function next(i) {
         if (i >= files.length) return;
         var s = document.createElement("script");

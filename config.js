@@ -24,6 +24,15 @@ const CONFIG = {
   //   useConfirmed：團隊審核確認過的照片也放進記憶（所有裝置共享）
   MEMORY: { enabled: true, frames: 3, k: 3, minSimilarity: 0.85, minMatches: 2, minConf: 0.75, max: 600, useConfirmed: true },
 
+  // 📡 糾正即時共享（Firebase Realtime Database，免費方案）：一台裝置糾正後，其他裝置幾秒內也學會
+  //   DATABASE_URL：Firebase「Realtime Database」頁面上方的網址，例如 "https://snapsort67-default-rtdb.asia-southeast1.firebasedatabase.app"
+  //                 空字串 = 不共享，只用這台裝置的記憶（網站照常運作）。設定方法見 README「糾正即時共享」。
+  //   防亂教：minDevices：要幾台「不同裝置」把很像的東西教成同一類，其他裝置才採用
+  //             （1 = 一台糾正就立即共享，決賽展示用；平常建議改成 2）
+  //           ttlHours：共享的糾正只算幾小時，過了自動不用（要永久學會，請在審核區確認）
+  //           maxPerHour：每台裝置每小時最多分享幾次
+  LIVE_SHARE: { enabled: true, DATABASE_URL: "", minDevices: 1, ttlHours: 24, maxPerHour: 20 },
+
   // 🔁 自動重訓：用「原訓練照片＋審核確認的回報照片」重新訓練 AI 的最後一層（在瀏覽器裡，約幾秒）
   //   minPhotos：確認的照片至少幾張才重訓；feedbackWeight：回報照片一張當幾張用（真實環境拍的比較重要）
   RETRAIN: { enabled: true, minPhotos: 5, feedbackWeight: 3, epochs: 20, learningRate: 0.001 },

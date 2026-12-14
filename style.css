@@ -146,3 +146,12 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px
 .file-btn { cursor: pointer; display: inline-flex; align-items: center; }
 .cls-icon { vertical-align: -0.2em; display: inline-block; }
 .r-icon .cls-icon, .item-icon .cls-icon { vertical-align: middle; }
+
+/* 📡 糾正即時共享：收到其他裝置的糾正時跳出的通知 */
+.live-toast {
+  position: fixed; left: 50%; top: 16px; transform: translate(-50%, -150%);
+  background: #1f6feb; color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,.25); z-index: 1000;
+  transition: transform .3s ease; pointer-events: none;
+}
+.live-toast.show { transform: translate(-50%, 0); }

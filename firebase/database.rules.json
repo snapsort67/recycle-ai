@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "corrections": {
+      ".read": "query.orderByChild == 'time' && query.startAt != null",
+      ".indexOn": ["time"],
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['label', 'v', 'device', 'time'])",
+        "label":  { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 10" },
+        "v":      { ".validate": "newData.isString() && newData.val().length <= 6000" },
+        "device": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "time":   { ".validate": "newData.val() == now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
