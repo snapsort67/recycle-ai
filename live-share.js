@@ -173,6 +173,7 @@ function renderLive() {
     `<br><span class="muted">防亂教設定：${(cfg.minDevices || 1) > 1 ? `要 ${cfg.minDevices} 台不同裝置教成同一類才採用` : "一台裝置糾正就立即共享（展示用）"}・只算 ${cfg.ttlHours || 24} 小時・每台每小時最多送 ${cfg.maxPerHour || 20} 次</span>`;
   document.getElementById("live-recv").checked = liveRecv();
   document.getElementById("live-box").hidden = false;
+  if (typeof renderLearnSteps === "function") renderLearnSteps();
 }
 
 document.getElementById("live-recv").onchange = (e) => {

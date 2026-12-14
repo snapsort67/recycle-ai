@@ -401,6 +401,7 @@ function renderRetrain() {
       `</tbody></table><p class="muted">⚠️ = 原訓練照片少於 60 張，這一類最容易認錯，最好在 Teachable Machine 多拍一些（不同背景、角度、光線）。</p>`;
   }
   $("rt-detail").innerHTML = html;
+  if (typeof renderLearnSteps === "function") renderLearnSteps();
 }
 
 $("rt-use").onchange = (e) => { localStorage.setItem("rtUse", e.target.value); recent = []; recentSrc = []; rtSetMsg(RT.msg); };

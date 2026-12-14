@@ -155,3 +155,18 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px
   transition: transform .3s ease; pointer-events: none;
 }
 .live-toast.show { transform: translate(-50%, 0); }
+
+/* 儀表板精簡版：一眼看重點、三步驟學習卡、其餘收進「更多」 */
+.insights { background: #eef7f0; border: 1px solid #b9dcc3; border-radius: 12px; padding: 12px 16px; margin: 14px 0 4px; }
+.ins-title { font-weight: 800; font-size: 16px; margin-bottom: 6px; color: #1e6b3a; }
+.ins-row { font-size: 16px; line-height: 1.8; }
+.learn-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.learn-step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.learn-step b { font-size: 17px; }
+.learn-step span { color: var(--muted); font-size: 13px; }
+.ls-icon { font-size: 28px; }
+.ls-num { margin-top: auto; padding-top: 6px; font-weight: 700; color: #1e6b3a; font-size: 14px; }
+@media (max-width: 560px) { .learn-steps { grid-template-columns: 1fr; } }
+details.more { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+details.more > summary { cursor: pointer; font-weight: 700; font-size: 16px; padding: 4px 0; }
+details.more h3 { font-size: 17px; margin: 22px 0 4px; }

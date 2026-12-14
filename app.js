@@ -560,12 +560,34 @@ async function renderDashboard() {
   renderReview(data.samples, data.cloud);
   renderRetrain();
   renderLive();
+
+  // 一眼看重點：最需要加強的類別、最常搞混的組合、AI 學了多少
+  const topPair = Object.entries(pairs).sort((a, b) => b[1] - a[1])[0];
+  const tips = [];
+  if (acc.length) tips.push(`📉 最需要加強：<b>${nameOf(acc[0].k)}</b>，答對 ${Math.round((acc[0].good / acc[0].n) * 100)}%`);
+  if (topPair) { const [a, b] = topPair[0].split("→"); tips.push(`🔀 最常搞混：把 <b>${nameOf(b)}</b> 認成 <b>${nameOf(a)}</b>（${topPair[1]} 次）`); }
+  tips.push(`🧠 AI 從糾正學會的畫面：<b>${typeof RT !== "undefined" ? RT.memory.length : 0}</b> 張（這台裝置）・團隊確認 <b>${typeof RT !== "undefined" ? RT.shared.length : 0}</b> 張（所有裝置）`);
+  $("insights").innerHTML = `<div class="ins-title">一眼看重點</div>` + tips.map((t) => `<div class="ins-row">${t}</div>`).join("");
+  renderLearnSteps();
+}
+
+// 「AI 怎麼越用越準」三張卡片上的數字
+let reviewPending = 0;
+function renderLearnSteps() {
+  if (!$("ls-mem")) return;
+  $("ls-mem").textContent = typeof RT !== "undefined" ? `記住 ${RT.memory.length} 張畫面` : "－";
+  if (typeof LIVE !== "undefined") {
+    const used = new Set(LIVE.frames.map((f) => f.entry)).size;
+    $("ls-live").textContent = LIVE.on ? `收到 ${Object.keys(LIVE.entries).length} 筆・採用 ${used} 筆` : "未連線（只用本機記憶）";
+  }
+  $("ls-review").textContent = `待審核 ${reviewPending} 張・已確認 ${typeof RT !== "undefined" ? RT.shared.length : 0} 張`;
 }
 
 // 審核區
 function renderReview(samples, cloud) {
   const pending = samples.filter((x) => x.status === "待審核" && x.photo);
   const confirmed = samples.filter((x) => x.status === "已確認");
+  reviewPending = pending.length;
   $("rv-count").textContent = `待審核 ${pending.length} 張・已確認 ${confirmed.length} 張`;
   $("rv-code-row").hidden = !cloud;
   const opts = (sel) => CONFIG.CLASSES.map((c) => `<option value="${c.key}" ${c.key === sel ? "selected" : ""}>${c.name}</option>`).join("") +
