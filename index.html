@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261215b">
+  <link rel="stylesheet" href="style.css?v=20261215c">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♻️</text></svg>">
 </head>
 <body>
@@ -85,6 +85,18 @@
           <div id="fb-options" class="fb-options"></div>
         </div>
         <div id="fb-thanks" class="thanks" hidden>謝謝回報！這筆資料會用來重新訓練 AI。</div>
+      </div>
+
+      <!-- 回收站模式：還沒放東西時，右邊顯示的說明（station.js） -->
+      <div id="st-wait" class="st-wait" hidden>
+        <div class="st-wait-big">♻️ 把回收物放進拍攝區</div>
+        <div class="st-wait-sub">AI 會自動認出來，用大字和語音告訴你丟哪一類</div>
+        <div id="st-wait-icons" class="st-wait-icons"></div>
+        <ol class="st-wait-steps">
+          <li>放進來、停一下</li>
+          <li>看結果，照著丟</li>
+          <li>AI 認錯了？按「❌ 不對」教它，它馬上學會</li>
+        </ol>
       </div>
 
       <div id="nothing" class="lowconf" hidden>👋 鏡頭前好像沒有東西<br>請把物品放到鏡頭前，再按「拍一下」。</div>
