@@ -5,7 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>一拍就知道</title>
-  <link rel="stylesheet" href="style.css?v=20261215">
+  <!-- 字型：jf open 粉圓（Huninn，開源 SIL OFL），載不到時自動用裝置內建字 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261215b">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♻️</text></svg>">
 </head>
 <body>
@@ -117,40 +121,50 @@
         <div class="stat"><div class="stat-num" id="s-scans">0</div><div>辨識次數</div></div>
         <div class="stat"><div class="stat-num" id="s-total">0</div><div>使用者回報</div></div>
         <div class="stat"><div class="stat-num" id="s-acc">－</div><div>回報正確率</div></div>
-        <div class="stat"><div class="stat-num" id="s-low">－</div><div>沒把握／沒放東西</div></div>
+        <div class="stat"><div class="stat-num" id="s-low">－</div><div>沒把握，請重拍</div></div>
       </div>
       <p id="dash-source" class="muted"></p>
 
-      <h2>各類別正確率</h2>
-      <p class="muted">使用者按「✅ 對」的比例，越低代表 AI 越需要加強（由低排到高）</p>
+      <div id="insights" class="insights"></div>
+
+      <h2>① AI 哪一類最需要加強？</h2>
+      <p class="muted">使用者按「✅ 對」的比例，越短越需要加強</p>
       <div id="chart-acc" class="chart"></div>
 
-      <h2>最常被認錯的物品</h2>
-      <p class="muted">依「正確類別」統計 AI 認錯的次數</p>
-      <div id="chart" class="chart"></div>
+      <h2>② AI 怎麼越用越準？</h2>
+      <div class="learn-steps">
+        <div class="learn-step"><div class="ls-icon">🧠</div><b>糾正馬上學會</b><span>按「❌ 不對」選正確類別，這台裝置約 1 秒就記住</span><div class="ls-num" id="ls-mem">－</div></div>
+        <div class="learn-step"><div class="ls-icon">📡</div><b>其他裝置也學會</b><span>糾正的特徵即時共享，其他裝置幾秒內也認得</span><div class="ls-num" id="ls-live">－</div></div>
+        <div class="learn-step"><div class="ls-icon">✅</div><b>審核後自動重訓</b><span>團隊確認照片，所有裝置的 AI 永久學會</span><div class="ls-num" id="ls-review">－</div></div>
+      </div>
 
-      <h2>AI 認錯對照表（混淆矩陣）</h2>
-      <p class="muted">每一列是物品「其實是」什麼，每一欄是 AI「認成」什麼；顏色越深代表越常搞混。對角線（灰底）是認對的次數。</p>
-      <div id="matrix" class="chart mx-wrap"></div>
+      <h2>③ 審核區</h2>
+      <p class="muted">使用者說「不對」或 AI 沒把握的照片，團隊確認類別後，網站會自動學會。</p>
+      <p id="rv-count" class="muted"></p>
+      <p id="rv-code-row" class="rv-code-row" hidden><label>審核碼 <input id="rv-code" type="password" placeholder="團隊設定的審核碼"></label> <span id="rv-msg" class="rv-msg"></span></p>
+      <div id="review" class="review"></div>
 
-      <h2>AI 最常搞混的組合</h2>
-      <table class="tbl">
-        <thead><tr><th>AI 認成</th><th>其實是</th><th>次數</th></tr></thead>
-        <tbody id="pairs"></tbody>
-      </table>
+      <details class="more">
+        <summary>📋 更多：詳細圖表與團隊工具</summary>
 
-      <h2>每天辨識次數（近 14 天）</h2>
-      <div id="chart-days" class="chart"></div>
+        <h3>最常被認錯的物品</h3>
+        <p class="muted">依「正確類別」統計 AI 認錯的次數</p>
+        <div id="chart" class="chart"></div>
 
-      <h2>自動校準的信心門檻</h2>
-      <p class="muted">網站會從回報資料中學習：AI 猜成某一類時越常被說「不對」，那一類就要更有把握才回答，否則請使用者重拍。<br>
-        規則：門檻 = 50% + 0.5 ×（認錯率 − 10%），限制在 50%～90%；回報少於 10 筆時用預設 50%。</p>
-      <table class="tbl">
-        <thead><tr><th>類別</th><th>回報數</th><th>認錯率</th><th>目前門檻</th><th>說明</th></tr></thead>
-        <tbody id="thr-table"></tbody>
-      </table>
+        <h3>AI 認錯對照表（混淆矩陣）</h3>
+        <p class="muted">橫列是「其實是」，直欄是「AI 認成」；顏色越深越常搞混，灰底是認對的次數。</p>
+        <div id="matrix" class="chart mx-wrap"></div>
 
-      <h2>🧠 AI 自學（即時記憶＋自動重訓）</h2>
+        <h3>AI 最常搞混的組合</h3>
+        <table class="tbl">
+          <thead><tr><th>AI 認成</th><th>其實是</th><th>次數</th></tr></thead>
+          <tbody id="pairs"></tbody>
+        </table>
+
+        <h3>每天辨識次數（近 14 天）</h3>
+        <div id="chart-days" class="chart"></div>
+
+        <h3>🧠 AI 自學設定（即時記憶＋自動重訓）</h3>
       <div id="rt-box" class="rt-box">
         <p class="muted">兩層學習，都在瀏覽器裡完成，不需要伺服器：<br>
           ① <b>即時自學記憶</b>：使用者按「❌ 不對」並選正確物品，網站把定格的 3 張畫面記起來，同一個東西再拍就會答對（只在這台裝置）。<br>
@@ -168,7 +182,7 @@
         <p id="rt-feat-msg" class="muted"></p>
       </div>
 
-      <h2>📡 糾正即時共享（Firebase）</h2>
+        <h3>📡 糾正即時共享（Firebase）</h3>
       <div id="live-box" class="rt-box">
         <p class="muted">一台裝置按「❌ 不對」糾正後，只把畫面的<b>特徵數字</b>（不是照片）送到 Firebase，其他打開網站的裝置幾秒內也會認得同一個東西。<br>
           共享的糾正只是暫時的（預設 24 小時）；要永久學會，仍要團隊在下面審核區確認。Firebase 沒設定或連不上時，網站照常運作。</p>
@@ -180,23 +194,25 @@
         </div>
       </div>
 
-      <h2>審核區（按「確認」後，網站會自動學會）</h2>
-      <p class="muted">這裡有兩種照片：使用者按「不對」回報的，以及 AI 沒把握時自動存下來的。由團隊或老師確認正確類別，避免錯的標籤混進訓練資料。</p>
-      <p id="rv-count" class="muted"></p>
-      <p id="rv-code-row" class="rv-code-row" hidden><label>審核碼 <input id="rv-code" type="password" placeholder="團隊設定的審核碼"></label> <span id="rv-msg" class="rv-msg"></span></p>
-      <div id="review" class="review"></div>
+        <h3>信心門檻</h3>
+        <p class="muted">目前所有類別固定 50%：AI 沒把握就請使用者重拍。「自動校準」可在 config.js 開啟（某類越常被說不對，門檻就越高）。</p>
+      <table class="tbl">
+        <thead><tr><th>類別</th><th>回報數</th><th>認錯率</th><th>目前門檻</th><th>說明</th></tr></thead>
+        <tbody id="thr-table"></tbody>
+      </table>
 
-      <h2>已審核的照片</h2>
-      <p class="muted">✅ 這些照片<b>不用自己拿去訓練</b>：按「確認」後，網站已經自動學會了（放進自學記憶，並自動重新訓練，見上面「🧠 AI 自學」）。<br>下面的 ZIP 只是選用的備份；如果之後想在 Teachable Machine 重新做一版模型，才會用到。</p>
-      <p id="folder-link" class="muted" hidden></p>
-      <div id="gallery"></div>
+        <h3>已審核的照片</h3>
+        <p class="muted">按「確認」後網站已自動學會，不用另外拿去訓練。ZIP 只是備份，之後想在 Teachable Machine 重做模型才用到。</p>
+        <p id="folder-link" class="muted" hidden></p>
+        <div id="gallery"></div>
 
-      <div class="actions">
-        <button id="btn-zip" class="ghost">📦 備份已審核照片 ZIP（選用）</button>
-        <button id="btn-csv" class="ghost">⬇️ 下載回報紀錄 CSV</button>
-        <button id="btn-demo" class="ghost">🧪 顯示示範資料（簡報用）</button>
-        <button id="btn-clear" class="ghost danger">🗑 清除這台裝置的紀錄</button>
-      </div>
+        <div class="actions">
+          <button id="btn-zip" class="ghost">📦 備份已審核照片 ZIP（選用）</button>
+          <button id="btn-csv" class="ghost">⬇️ 下載回報紀錄 CSV</button>
+          <button id="btn-demo" class="ghost">🧪 顯示示範資料（簡報用）</button>
+          <button id="btn-clear" class="ghost danger">🗑 清除這台裝置的紀錄</button>
+        </div>
+      </details>
     </section>
   </main>
 
