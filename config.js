@@ -31,7 +31,7 @@ const CONFIG = {
   //             （1 = 一台糾正就立即共享，決賽展示用；平常建議改成 2）
   //           ttlHours：共享的糾正只算幾小時，過了自動不用（要永久學會，請在審核區確認）
   //           maxPerHour：每台裝置每小時最多分享幾次
-  LIVE_SHARE: { enabled: true, DATABASE_URL: "", minDevices: 1, ttlHours: 24, maxPerHour: 20 },
+  LIVE_SHARE: { enabled: true, DATABASE_URL: "https://snapsort67-bdb96-default-rtdb.asia-southeast1.firebasedatabase.app", minDevices: 1, ttlHours: 24, maxPerHour: 20 },
 
   // 🔁 自動重訓：用「原訓練照片＋審核確認的回報照片」重新訓練 AI 的最後一層（在瀏覽器裡，約幾秒）
   //   minPhotos：確認的照片至少幾張才重訓；feedbackWeight：回報照片一張當幾張用（真實環境拍的比較重要）
