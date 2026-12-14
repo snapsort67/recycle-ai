@@ -65,8 +65,15 @@ async function init() {
 async function startCamera() {
   if (stream) stream.getTracks().forEach((t) => t.stop());
   try {
+    // 有選定鏡頭（例如外接 USB 鏡頭，station.js 的選單）就用那一個，否則手機用後鏡頭
+    const camId = localStorage.getItem("camId") || "";
+    const video = camId ? { deviceId: { exact: camId } } : { facingMode: facing };
     stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: facing, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false,
+      video: { ...video, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false,
+    }).catch((e) => {
+      if (!camId) throw e;
+      localStorage.removeItem("camId");   // 選的鏡頭拔掉了 → 改用預設鏡頭
+      return navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
     });
   } catch (e) {
     $("status").textContent = "打不開鏡頭：請允許瀏覽器使用相機（網址要是 https）。" + e.name;
@@ -83,6 +90,7 @@ async function startCamera() {
   $("btn-snap").disabled = false;
   const cams = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
   $("btn-flip").hidden = cams.length < 2;
+  if (typeof stListCameras === "function") { stListCameras(); stPrompt(); }
   loop();
 }
 
@@ -150,6 +158,7 @@ function loop(t = 0) {
     const info = classOf(top.label);
     $("live-label").innerHTML = `${source === "memory" ? "🧠" : source === "live" ? "📡" : ""}${iconOf(info.key)} ${info.name}`;
     $("live-conf").textContent = Math.round(top.conf * 100) + "%";
+    if (typeof stTick === "function") stTick();   // 回收站模式：自動偵測有沒有放東西（station.js）
   }
   requestAnimationFrame(loop);
 }
@@ -170,7 +179,10 @@ function snap() {
   $("fb-ask").hidden = false; $("fb-choose").hidden = true; $("fb-thanks").hidden = true;
 
   // 「背景」類：鏡頭前沒有東西
-  if (classOf(top.label).background) {
+  // 但回收站模式是「偵測到有東西放進來」才辨識的，AI 卻說沒東西 → 當成「沒認出來」，讓人教它（station.js）
+  const station = typeof ST !== "undefined" && ST.mode === "station";
+  const missed = station && classOf(top.label).background;
+  if (classOf(top.label).background && !missed) {
     $("result").hidden = true; $("lowconf").hidden = true; $("nothing").hidden = false;
     logScan(top, "background");
     speak("請把物品放到鏡頭前");
@@ -178,16 +190,15 @@ function snap() {
   }
   // 每一類的門檻不一樣：常被認錯的類別，要更有把握才回答（自動校準）
   const thr = thresholdFor(classOf(top.label).key);
-  if (top.conf < thr) {
+  if (missed || top.conf < thr) {
     lastResult.lowconf = true;
+    $("lc-head").textContent = missed ? "🤔 AI 沒認出這是什麼" : `🤔 看不太清楚（信心度 ${Math.round(top.conf * 100)}%，這類需要 ${Math.round(thr * 100)}%）`;
     $("btn-teach").hidden = !CONFIG.MEMORY.enabled; $("lc-options").hidden = true; $("lc-thanks").hidden = true;
     $("result").hidden = true; $("nothing").hidden = true; $("lowconf").hidden = false;
-    $("lc-conf").textContent = Math.round(top.conf * 100) + "%";
-    $("lc-need").textContent = Math.round(thr * 100) + "%";
     logScan(top, "lowconf", thr);
     saveSuspect();
     $("lc-note").hidden = !CONFIG.SAVE_SUSPECTS;
-    speak("看不太清楚，請換個角度再拍一次");
+    speak(missed ? "AI 沒認出來，請換個角度，或告訴我這是什麼" : station ? "看不太清楚，請換個角度放" : "看不太清楚，請換個角度再拍一次");
     return;
   }
   logScan(top, "ok", thr);
@@ -385,6 +396,7 @@ function saveReport(correctKey, item = "") {
         (ok ? "也已即時分享給其他裝置（📡），幾秒內它們也會認得。團隊審核後會永久學會。"
           : live ? "（即時共享目前連不上，先只有這台裝置學會。）團隊審核後，所有人的網站也會學到。"
           : "團隊審核後，所有人的網站也會學到。");
+      if (typeof stAfterLearn === "function") stAfterLearn();   // 回收站模式：自動再辨識一次
     }).catch((e) => console.warn("自學失敗", e));
   }
   computeThresholds();
@@ -677,7 +689,7 @@ function makeZip(files) {
 // ---------- 8. 按鈕 ----------
 $("btn-start").onclick = startCamera;
 $("btn-snap").onclick = snap;
-$("btn-flip").onclick = () => { facing = facing === "environment" ? "user" : "environment"; recent = []; recentSrc = []; startCamera(); };
+$("btn-flip").onclick = () => { try { localStorage.removeItem("camId"); } catch {} facing = facing === "environment" ? "user" : "environment"; recent = []; recentSrc = []; startCamera(); };
 $("btn-right").onclick = () => saveReport(classOf(lastResult.label).key);
 $("btn-wrong").onclick = () => showWrongChoices();
 $("btn-teach").onclick = () => { $("btn-teach").hidden = true; showWrongChoices("lc-options"); };
